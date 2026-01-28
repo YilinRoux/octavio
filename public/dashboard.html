@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Sistema Seguro</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <nav class="navbar">
+        <h1>🔐 Panel de Control</h1>
+        <div class="user-info">
+            <span id="user-name"></span>
+            <span id="user-role"></span>
+            <button class="btn-logout" onclick="cerrarSesion()">Cerrar Sesión</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="menu-tabs">
+            <button class="menu-btn active" onclick="cambiarSeccion('productos')">
+                <span>📦 Productos</span>
+            </button>
+            <button class="menu-btn" onclick="cambiarSeccion('foro')">
+                <span>💬 Foro</span>
+            </button>
+            <button class="menu-btn" id="btn-usuarios" onclick="cambiarSeccion('usuarios')">
+                <span>👥 Usuarios</span>
+            </button>
+        </div>
+
+        <div id="mensaje"></div>
+
+        <!-- Sección Productos -->
+        <div id="seccion-productos" class="section active">
+            <h2>Gestión de Productos</h2>
+            <form id="form-producto">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="prod-nombre">Nombre del Producto:</label>
+                        <input type="text" id="prod-nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="prod-descripcion">Descripción:</label>
+                        <textarea id="prod-descripcion" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="prod-precio">Precio:</label>
+                        <input type="number" id="prod-precio" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="prod-stock">Stock:</label>
+                        <input type="number" id="prod-stock" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">
+                    <span>Agregar Producto</span>
+                </button>
+            </form>
+
+            <div class="items-list" id="lista-productos"></div>
+        </div>
+
+        <!-- Sección Foro -->
+        <div id="seccion-foro" class="section">
+            <h2>Foro - Comentarios</h2>
+            <form id="form-comentario">
+                <div class="form-group">
+                    <label for="comentario-contenido">Escribe tu comentario:</label>
+                    <textarea id="comentario-contenido" required minlength="5"></textarea>
+                </div>
+                <button type="submit" class="btn-primary">
+                    <span>Publicar Comentario</span>
+                </button>
+            </form>
+
+            <div class="items-list" id="lista-comentarios"></div>
+        </div>
+
+        <!-- Sección Usuarios (solo admin) -->
+        <div id="seccion-usuarios" class="section">
+            <h2>Gestión de Usuarios (Admin)</h2>
+            
+            <form id="form-usuario">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="usuario-nombre">Nombre:</label>
+                        <input type="text" id="usuario-nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="usuario-email">Email:</label>
+                        <input type="email" id="usuario-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="usuario-password">Contraseña:</label>
+                        <input type="password" id="usuario-password" required minlength="6">
+                    </div>
+                    <div class="form-group">
+                        <label for="usuario-rol">Rol:</label>
+                        <select id="usuario-rol" required>
+                            <option value="usuario">Usuario</option>
+                            <option value="admin">Administrador</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">
+                    <span>Crear Usuario</span>
+                </button>
+            </form>
+
+            <div class="items-list" id="lista-usuarios"></div>
+        </div>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión - Login</title>
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+    <!-- Burbujas animadas de fondo -->
+    <div class="bubbles">
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+    </div>
+
+    <div class="container">
+        <h1>🔐 Sistema Seguro</h1>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="cambiarTab('login')">Iniciar Sesión</button>
+            <button class="tab-btn" onclick="cambiarTab('registro')">Registrarse</button>
+        </div>
+
+        <div id="mensaje"></div>
+
+        <!-- Formulario de Login -->
+        <form id="form-login">
+            <div class="form-group">
+                <label for="login-email">Email:</label>
+                <input type="email" id="login-email" required>
+            </div>
+            <div class="form-group">
+                <label for="login-password">Contraseña:</label>
+                <input type="password" id="login-password" required>
+            </div>
+            <button type="submit">Iniciar Sesión</button>
+        </form>
+
+        <!-- Formulario de Registro -->
+        <form id="form-registro" class="hidden">
+            <div class="form-group">
+                <label for="registro-nombre">Nombre:</label>
+                <input type="text" id="registro-nombre" required>
+            </div>
+            <div class="form-group">
+                <label for="registro-email">Email:</label>
+                <input type="email" id="registro-email" required>
+            </div>
+            <div class="form-group">
+                <label for="registro-password">Contraseña:</label>
+                <input type="password" id="registro-password" required minlength="6">
+            </div>
+            <button type="submit">Registrarse</button>
+        </form>
+    </div>
+
+    <script src="js/auth.js"></script>
+</body>
+</html>
